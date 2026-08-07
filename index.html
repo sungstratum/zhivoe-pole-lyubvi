@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Живое поле любви · Гайд проводника по контенту и сопровождению</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg0:#fdf2f7;
+  --ink:#3f2333;
+  --ink-m:#654457;
+  --ink-s:#8f7183;
+  --ink-f:#b89fae;
+
+  --rose:#ef7fa8;
+  --rose-d:#dd4d81;
+  --rose-dd:#b32d61;
+  --magenta:#e35bbd;
+  --violet:#b47fee;
+  --violet-d:#8b4fd4;
+  --gold:#f0c46f;
+  --gold-d:#c8963a;
+  --sky-d:#4a7dbb;
+  --mint:#78ccb0;
+  --mint-d:#3d9578;
+  --slate:#6f6480;
+  --slate-d:#4c4360;
+
+  --panel:rgba(255,255,255,.78);
+  --line:rgba(179,45,97,.16);
+  --line-str:rgba(179,45,97,.32);
+
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Jost',-apple-system,sans-serif;
+
+  --g-main:linear-gradient(100deg,#b32d61 0%,#dd4d81 28%,#c8963a 60%,#c13aa0 100%);
+  --g-violet:linear-gradient(100deg,#8b4fd4,#c13aa0 55%,#dd4d81);
+  --g-warm:linear-gradient(100deg,#c8963a,#dd4d81 60%,#8b4fd4);
+  --g-cool:linear-gradient(100deg,#4c4360,#8b4fd4 55%,#4a7dbb);
+  --g-calm:linear-gradient(100deg,#3d9578,#4a7dbb 60%,#6f6480);
+}
+
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans);font-weight:300;font-size:16.5px;line-height:1.72;
+  background:var(--bg0);color:var(--ink);overflow-x:hidden;padding-top:38px;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+
+.atmos{position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(900px 560px at 85% -8%, rgba(239,127,168,.40), transparent 62%),
+    radial-gradient(820px 640px at 4% 16%, rgba(180,127,238,.26), transparent 60%),
+    radial-gradient(760px 620px at 98% 40%, rgba(240,196,111,.30), transparent 58%),
+    radial-gradient(700px 600px at 80% 88%, rgba(248,195,154,.28), transparent 58%),
+    radial-gradient(700px 620px at 10% 104%, rgba(180,127,238,.22), transparent 58%),
+    linear-gradient(180deg,#fef6fa,#fbedf5 42%,#fef3ee)}
+
+.brandbar{position:fixed;top:0;left:0;right:0;z-index:55;text-align:center;
+  padding:12px 16px 10px;
+  background:linear-gradient(180deg,rgba(254,246,250,.95),rgba(254,246,250,.72) 70%,transparent);
+  backdrop-filter:blur(8px);pointer-events:none}
+.brandbar .w{font-family:var(--sans);font-size:9.5px;letter-spacing:.42em;
+  text-transform:uppercase;font-weight:600;color:var(--rose-dd)}
+.bar{position:fixed;top:0;left:0;height:3px;z-index:60;width:0;
+  background:linear-gradient(90deg,#dd4d81,#f0c46f,#b47fee,#e35bbd)}
+
+/* кнопка «К карте» */
+.tomap{position:fixed;right:16px;bottom:18px;z-index:58;
+  font-family:var(--sans);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;
+  font-weight:600;color:#fff;text-decoration:none;padding:13px 20px;
+  background:linear-gradient(100deg,#b32d61,#dd4d81 55%,#c8963a);
+  box-shadow:0 10px 26px -12px rgba(179,45,97,.8);
+  opacity:0;transform:translateY(14px);transition:opacity .4s,transform .4s;pointer-events:none}
+.tomap.show{opacity:1;transform:none;pointer-events:auto}
+.tomap:focus-visible{outline:3px solid var(--violet-d);outline-offset:3px}
+
+.main{max-width:860px;margin:0 auto;padding:0 20px}
+
+h1,h2,h3,.serif{font-family:var(--serif);font-weight:400;letter-spacing:.012em;line-height:1.12}
+.grad{background:var(--g-main);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad-v{background:var(--g-violet);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad-w{background:var(--g-warm);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad-c{background:var(--g-cool);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad-k{background:var(--g-calm);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.hl{background:linear-gradient(180deg,transparent 58%,rgba(240,196,111,.6) 58%);font-weight:400;color:var(--ink)}
+.hl-r{background:linear-gradient(180deg,transparent 58%,rgba(239,127,168,.5) 58%);font-weight:400;color:var(--ink)}
+.hl-v{background:linear-gradient(180deg,transparent 58%,rgba(180,127,238,.42) 58%);font-weight:400;color:var(--ink)}
+
+:focus-visible{outline:3px solid var(--violet-d);outline-offset:3px}
+
+/* ── ОБЛОЖКА ── */
+.cover{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:50px 0 40px}
+.cover h1{font-size:clamp(50px,14vw,100px);margin:24px 0 24px;font-weight:400;line-height:.98}
+.cover .sub{font-size:clamp(16px,4.2vw,20px);color:var(--ink-m);max-width:420px;font-weight:300;line-height:1.6}
+.cover .kick{font-family:var(--serif);font-style:italic;font-size:clamp(21px,5.4vw,28px);
+  margin-top:22px;line-height:1.32;max-width:420px;font-weight:500}
+.cover .tag{margin-top:30px;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--rose-dd);font-weight:500}
+
+.lockup{display:flex;flex-direction:column;align-items:center;gap:12px}
+.lockup .w{font-family:var(--sans);font-size:clamp(11px,3vw,13px);letter-spacing:.52em;
+  text-transform:uppercase;font-weight:600;padding-left:.52em;
+  background:var(--g-main);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lockup .r{display:flex;align-items:center;gap:12px}
+.lockup .r i{height:1px;width:52px;display:block;
+  background:linear-gradient(90deg,transparent,var(--rose-d),transparent)}
+.lockup .sub2{font-family:var(--serif);font-style:italic;
+  font-size:clamp(30px,7.5vw,46px);line-height:1.1;margin-top:2px;
+  background:var(--g-main);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.cue{margin-top:34px;display:flex;flex-direction:column;align-items:center;gap:12px;
+  animation:bob 2.4s ease-in-out infinite}
+.cue .t{font-family:var(--sans);font-size:clamp(13px,3.6vw,15px);letter-spacing:.28em;
+  text-transform:uppercase;font-weight:600;
+  background:var(--g-main);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cue .arw{width:clamp(30px,7vw,38px);height:clamp(30px,7vw,38px)}
+.cue .arw path{fill:none;stroke:var(--rose-d);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@keyframes bob{0%,100%{transform:translateY(0);opacity:.72}50%{transform:translateY(10px);opacity:1}}
+
+.hwrap{position:relative;display:flex;align-items:center;justify-content:center}
+.hwrap .aura{position:absolute;width:190px;height:190px;border-radius:50%;
+  background:radial-gradient(circle,rgba(239,127,168,.42) 0%,rgba(240,196,111,.2) 42%,transparent 70%);
+  animation:pulse 4.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(.85);opacity:.55}50%{transform:scale(1.18);opacity:1}}
+.heart{display:block;position:relative;z-index:1}
+.heart path{fill:url(#hf);stroke:#d4548a;stroke-width:.8;stroke-linejoin:round;stroke-linecap:round}
+@keyframes beat{0%,100%{transform:scale(1)}14%{transform:scale(1.13)}28%{transform:scale(1.02)}42%{transform:scale(1.09)}62%{transform:scale(1)}}
+.heart--big{width:clamp(96px,26vw,132px);animation:beat 3.4s ease-in-out infinite;transform-origin:center}
+.heart--sm{width:20px;opacity:.85}
+
+/* ── КАРТА ── */
+.toc{border:1px solid var(--line);background:var(--panel);padding:26px 22px;backdrop-filter:blur(10px)}
+.toc h2{font-size:clamp(30px,7.5vw,42px);margin-bottom:6px}
+.toc .pnote{color:var(--ink-s);font-size:14.5px;margin-bottom:20px}
+.toc .grp{margin-bottom:20px}
+.toc .grp:last-child{margin-bottom:0}
+.toc .gt{font-family:var(--sans);font-size:10px;letter-spacing:.28em;text-transform:uppercase;
+  font-weight:600;display:block;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.toc .g1 .gt{color:var(--rose-dd)}
+.toc .g2 .gt{color:var(--violet-d)}
+.toc .g3 .gt{color:var(--mint-d)}
+.toc a{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 16px;margin-bottom:8px;text-decoration:none;color:var(--ink);
+  font-family:var(--serif);font-size:21px;font-weight:500;line-height:1.25;
+  border:1px solid rgba(179,45,97,.22);background:rgba(255,255,255,.62);
+  transition:background .3s,border-color .3s,transform .3s}
+.toc a::after{content:'→';font-family:var(--sans);font-size:15px;font-weight:400;
+  color:var(--rose-d);flex:0 0 auto;transition:transform .3s}
+.toc a:hover,.toc a:focus-visible{background:linear-gradient(100deg,rgba(239,127,168,.2),rgba(240,196,111,.18));
+  border-color:var(--rose-d);transform:translateX(3px)}
+.toc a:hover::after{transform:translateX(4px)}
+.toc .g2 a::after{color:var(--violet-d)}
+.toc .g2 a:hover,.toc .g2 a:focus-visible{background:linear-gradient(100deg,rgba(139,79,212,.16),rgba(74,125,187,.14));border-color:var(--violet-d)}
+.toc .g3 a::after{color:var(--mint-d)}
+.toc .g3 a:hover,.toc .g3 a:focus-visible{background:linear-gradient(100deg,rgba(120,204,176,.18),rgba(127,178,232,.14));border-color:var(--mint-d)}
+.toc a:last-child{margin-bottom:0}
+
+/* ── ЧАСТИ ── */
+.part{text-align:center;padding:78px 20px 60px}
+.part .pn{font-family:var(--sans);font-size:11px;letter-spacing:.4em;text-transform:uppercase;
+  font-weight:600;display:block;margin-bottom:14px}
+.part h2{font-size:clamp(38px,10vw,66px);font-weight:400;line-height:1.02}
+.part p{color:var(--ink-m);font-weight:300;max-width:440px;margin:18px auto 0;font-size:16px}
+.part .ln{height:1px;width:70px;margin:24px auto 0;display:block}
+
+/* ── РАЗДЕЛЫ ── */
+section{padding:52px 0}
+.sec-head{margin-bottom:28px;padding-top:34px;border-top:3px solid var(--line-str)}
+.sec-num{font-family:var(--serif);font-size:clamp(22px,5.2vw,32px);font-weight:500;
+  display:block;margin-bottom:8px;line-height:1.16}
+.sec-head h2{font-size:clamp(40px,11vw,64px);font-weight:400;margin-bottom:6px;line-height:1.04}
+.sec-head .lead{color:var(--ink-m);margin-top:18px;font-weight:300;max-width:600px;font-size:16.5px}
+.sec-head .lead b{font-weight:500;color:var(--ink)}
+
+h3.big{font-size:clamp(29px,7vw,42px);font-weight:400;margin-bottom:14px}
+h4.mid{font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.26em;
+  text-transform:uppercase;color:var(--rose-dd);margin-bottom:12px}
+
+.div{display:flex;align-items:center;justify-content:center;gap:14px;padding:4px 0}
+.div i{height:1px;width:60px;background:linear-gradient(90deg,transparent,var(--rose),transparent);display:block}
+
+.card{background:var(--panel);border:1px solid var(--line);padding:26px 24px;backdrop-filter:blur(10px)}
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+
+/* ═══ ЗОНЫ ═══ */
+/* I — контент: светлее и воздушнее */
+.z-content .sec-head{border-top-color:rgba(179,45,97,.26)}
+.z-content .card,.z-content .toc{background:rgba(255,255,255,.72)}
+
+/* II — механика: строже и структурнее */
+.z-mech{position:relative}
+.z-mech .sec-head{border-top-color:rgba(76,67,96,.4)}
+.z-mech .sec-num{background:var(--g-cool);-webkit-background-clip:text;background-clip:text;color:transparent}
+.z-mech .sec-head h2{background:var(--g-cool);-webkit-background-clip:text;background-clip:text;color:transparent}
+.z-mech .card{background:rgba(252,251,254,.88);border-color:rgba(76,67,96,.2)}
+.z-mech h4.mid{color:var(--slate-d)}
+.z-mech ul.strong li::before{color:var(--slate-d)}
+.z-mech ul.strong li{border-bottom-color:rgba(76,67,96,.14)}
+.z-mech .mstep{border-bottom-color:rgba(76,67,96,.16)}
+.z-mech .mstep .n,.z-mech .mstep h3{background:var(--g-cool);-webkit-background-clip:text;background-clip:text;color:transparent}
+.z-mech .accent{border-color:rgba(76,67,96,.28);
+  background:linear-gradient(150deg,rgba(111,100,128,.16),rgba(139,79,212,.14) 55%,rgba(74,125,187,.14))}
+.z-mech .accent h3{background:var(--g-cool);-webkit-background-clip:text;background-clip:text;color:transparent}
+.z-mech .accent .pt{border-bottom-color:rgba(76,67,96,.18)}
+
+/* III — этика: спокойнее и чище */
+.z-ethics .sec-head{border-top-color:rgba(61,149,120,.34)}
+.z-ethics .sec-num,.z-ethics .sec-head h2{background:var(--g-calm);-webkit-background-clip:text;background-clip:text;color:transparent}
+.z-ethics .card{background:rgba(253,253,252,.9);border-color:rgba(61,149,120,.18)}
+.z-ethics h3.big{background:var(--g-calm);-webkit-background-clip:text;background-clip:text;color:transparent}
+.z-ethics .stop{border-color:rgba(111,100,128,.24);
+  background:linear-gradient(150deg,rgba(120,204,176,.1),rgba(255,255,255,.84))}
+.z-ethics .stop .no{color:var(--slate-d)}
+.z-ethics .stop .no::before{color:var(--mint-d)}
+.z-ethics .yn.no{background:rgba(253,253,252,.86);border-color:rgba(61,149,120,.18)}
+.z-ethics .yn.no li::before{color:var(--mint-d)}
+.z-ethics .accent{border-color:rgba(61,149,120,.26);
+  background:linear-gradient(150deg,rgba(120,204,176,.16),rgba(127,178,232,.14))}
+.z-ethics .accent h3{background:var(--g-calm);-webkit-background-clip:text;background-clip:text;color:transparent}
+.z-ethics .accent .pt{border-bottom-color:rgba(61,149,120,.2)}
+.z-ethics .open-card{background:rgba(253,253,252,.88);border-color:rgba(61,149,120,.18)}
+.z-ethics .open-card[aria-expanded="true"],.z-ethics .open-card.on{
+  background:linear-gradient(150deg,rgba(120,204,176,.14),rgba(255,255,255,.9))}
+.z-ethics .oc-t{background:var(--g-calm);-webkit-background-clip:text;background-clip:text;color:transparent}
+.z-ethics .oc-s{color:var(--mint-d)}
+.z-ethics .plus::before,.z-ethics .plus::after{background:var(--mint-d)}
+
+/* ── ПЕРЕДЫШКА ── */
+.breath{min-height:66vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:50px 20px}
+.breath .q{font-family:var(--serif);font-style:italic;font-size:clamp(32px,9vw,58px);
+  line-height:1.14;max-width:720px;font-weight:400}
+.breath .u{margin-top:24px;font-family:var(--sans);font-size:11px;letter-spacing:.32em;
+  text-transform:uppercase;color:var(--ink-f);font-weight:500}
+
+.rule{text-align:center;padding:44px 24px;border:1px solid rgba(180,127,238,.28);
+  background:linear-gradient(150deg,rgba(180,127,238,.18),rgba(239,127,168,.2) 48%,rgba(240,196,111,.22))}
+.rule .big{font-size:clamp(34px,9.5vw,56px);line-height:1.12;margin:16px 0 20px;font-weight:400}
+.rule p.t{color:var(--ink-m);max-width:520px;margin:0 auto;font-weight:300}
+
+/* ── УРОВНИ ── */
+.lvl{border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(10px);margin-bottom:14px}
+.lvl .top{padding:24px 22px;border-bottom:1px solid var(--line)}
+.lvl .rn{font-family:var(--serif);font-style:italic;font-size:36px;font-weight:400;line-height:1;display:inline-block;margin-right:12px}
+.lvl h3{font-size:clamp(34px,9vw,48px);font-weight:400;display:inline-block}
+.lvl .goal{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--rose-dd);font-weight:500;display:block;margin-top:8px}
+.lvl .in{padding:22px}
+.lvl .txt{color:var(--ink-m);font-weight:300;margin-bottom:22px}
+.lvl .pair{display:grid;grid-template-columns:1fr;gap:20px;border-top:1px solid var(--line);padding-top:22px}
+.lvl ul{list-style:none}
+.lvl li{padding:4px 0 4px 20px;position:relative;font-size:16px;color:var(--ink-m);font-weight:300}
+.lvl li::before{content:'◇';position:absolute;left:0;top:6px;font-size:8px;color:var(--rose)}
+.lvl .say{margin-top:24px;padding:22px;border-left:3px solid var(--rose-d);
+  background:linear-gradient(120deg,rgba(251,206,222,.5),rgba(240,196,111,.2));
+  font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.36;
+  color:var(--rose-dd);font-weight:500}
+
+/* ── ДА / НЕТ ── */
+.yn{border:1px solid var(--line);padding:26px 24px}
+.yn.yes{background:linear-gradient(150deg,rgba(120,204,176,.16),rgba(255,255,255,.7))}
+.yn.no{background:linear-gradient(150deg,rgba(239,127,168,.14),rgba(255,255,255,.6))}
+.yn h3{font-size:34px;margin-bottom:16px;font-weight:400}
+.yn ul{list-style:none}
+.yn li{padding:7px 0 7px 26px;position:relative;font-size:16.5px;color:var(--ink-m);font-weight:400}
+.yn li::before{position:absolute;left:0;top:7px;font-size:12px}
+.yn.yes li::before{content:'♡';color:var(--mint-d)}
+.yn.no li::before{content:'✕';color:var(--rose-d);font-size:10px;top:9px}
+.yn.bold li{color:var(--ink);font-size:17px;padding:11px 0 11px 26px;border-bottom:1px solid rgba(179,45,97,.12)}
+.yn.bold li:last-child{border-bottom:none}
+
+/* ── ФОРМУЛА ── */
+.flow{display:grid;gap:14px;grid-template-columns:1fr}
+.step{border:1px solid var(--line);padding:28px 24px}
+.s1{background:linear-gradient(150deg,rgba(239,127,168,.18),rgba(255,255,255,.7))}
+.s2{background:linear-gradient(150deg,rgba(240,196,111,.22),rgba(255,255,255,.7))}
+.s3{background:linear-gradient(150deg,rgba(180,127,238,.18),rgba(255,255,255,.7))}
+.step .n{font-family:var(--serif);font-style:italic;font-size:52px;line-height:1;display:block;margin-bottom:12px;font-weight:400}
+.step b{display:block;font-weight:600;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:10px;color:var(--ink)}
+.step .d{color:var(--ink-m);font-size:15.5px;font-weight:300}
+
+/* ── ПРИМЕР ПОСТА ── */
+.post{border:1px solid var(--line);background:rgba(255,255,255,.86);padding:26px 24px}
+.post .pl{font-family:var(--sans);font-size:10px;letter-spacing:.3em;text-transform:uppercase;
+  font-weight:600;display:inline-block;padding:5px 12px;margin-bottom:14px}
+.pl1{background:rgba(239,127,168,.28);color:#9c2757}
+.pl2{background:rgba(240,196,111,.34);color:#8a6420}
+.pl3{background:rgba(180,127,238,.26);color:#6b35b0}
+.post .txt{font-size:17px;color:var(--ink);font-weight:300;line-height:1.8}
+.post .txt p{margin-bottom:14px}
+.post .txt p:last-child{margin-bottom:0}
+.post .why{margin-top:16px;padding-top:16px;border-top:1px dashed rgba(179,45,97,.28);
+  font-size:15px;color:var(--ink-m);font-weight:300;font-style:italic}
+.post .why b{font-style:normal;font-weight:600;color:var(--rose-dd)}
+
+/* ── РАСКРЫТИЯ (кнопки) ── */
+.acc{border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(8px);
+  transition:border-color .3s,background .3s}
+.open-card{display:block;width:100%;text-align:left;background:transparent;border:none;
+  font:inherit;color:inherit;cursor:pointer;padding:22px;position:relative;-webkit-tap-highlight-color:transparent}
+.acc:has(.open-card[aria-expanded="true"]){border-color:var(--line-str);
+  background:linear-gradient(150deg,rgba(239,127,168,.12),rgba(255,255,255,.8))}
+.oc-t{font-family:var(--serif);font-size:31px;font-weight:500;display:block;
+  margin-bottom:6px;padding-right:32px;line-height:1.08;
+  background:var(--g-main);-webkit-background-clip:text;background-clip:text;color:transparent}
+.oc-s{font-family:var(--serif);font-style:italic;display:block;color:var(--rose-dd);font-size:18px;font-weight:400}
+.plus{position:absolute;top:26px;right:22px;width:15px;height:15px;transition:transform .4s}
+.plus::before,.plus::after{content:'';position:absolute;background:var(--rose-d)}
+.plus::before{top:7px;left:0;width:15px;height:2px}
+.plus::after{left:6.5px;top:0;width:2px;height:15px}
+.open-card[aria-expanded="true"] .plus{transform:rotate(135deg)}
+.panel{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.panel.open{max-height:2400px}
+.panel .inner-p{padding:0 22px 22px;color:var(--ink-m);font-size:15.5px;font-weight:300}
+.panel .inner-p > *:first-child{padding-top:16px;border-top:1px solid var(--line)}
+
+/* ── ПРОБУЖДЕНИЕ ── */
+.awake{border:1px solid var(--line);padding:26px 24px;
+  background:linear-gradient(155deg,rgba(251,206,222,.38),rgba(255,255,255,.66))}
+.awake h3{font-size:32px;margin-bottom:12px;font-weight:400}
+.awake p{color:var(--ink-m);font-size:15.5px;font-weight:300}
+.awake.hi{border-color:rgba(180,127,238,.32);
+  background:linear-gradient(155deg,rgba(180,127,238,.22),rgba(240,196,111,.18))}
+
+/* ── ВОПРОСЫ ── */
+.qs{display:flex;flex-wrap:wrap;gap:9px}
+.qs span{padding:12px 20px;font-size:15px;font-weight:400;border:1px solid}
+.q1{background:rgba(239,127,168,.24);color:#9c2757;border-color:rgba(221,77,129,.42)}
+.q2{background:rgba(240,196,111,.28);color:#8a6420;border-color:rgba(200,150,58,.42)}
+.q3{background:rgba(180,127,238,.22);color:#6b35b0;border-color:rgba(139,79,212,.38)}
+.q4{background:rgba(127,178,232,.24);color:#356093;border-color:rgba(74,125,187,.4)}
+.q5{background:rgba(120,204,176,.26);color:#2e7359;border-color:rgba(61,149,120,.4)}
+.q6{background:rgba(227,91,189,.2);color:#9c2685;border-color:rgba(193,58,160,.38)}
+
+/* ── СТОП ── */
+.stop{border:1px solid rgba(221,77,129,.26);padding:26px 24px;
+  background:linear-gradient(150deg,rgba(239,127,168,.14),rgba(255,255,255,.72))}
+.stop .no{font-family:var(--serif);font-style:italic;font-size:25px;line-height:1.22;
+  color:var(--rose-dd);font-weight:500;display:block;margin-bottom:14px;padding-left:30px;position:relative}
+.stop .no::before{content:'✕';position:absolute;left:0;top:5px;font-size:15px;font-style:normal;color:var(--rose-d)}
+.stop .yes{padding-left:30px;position:relative;color:var(--ink-m);font-size:15.5px;font-weight:300}
+.stop .yes::before{content:'♡';position:absolute;left:0;top:2px;font-size:13px;color:var(--mint-d)}
+
+
+/* ── КОПИРУЕМОЕ СООБЩЕНИЕ ── */
+.copybox{border:1px solid rgba(76,67,96,.24);background:rgba(252,251,254,.92);padding:0;overflow:hidden}
+.copybox .cbhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:16px 20px;border-bottom:1px solid rgba(76,67,96,.16);background:rgba(139,79,212,.07)}
+.copybox .cbt{font-family:var(--sans);font-size:11px;letter-spacing:.24em;text-transform:uppercase;
+  font-weight:600;color:var(--slate-d);flex:1 1 auto}
+.copybtn{font-family:var(--sans);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;
+  cursor:pointer;border:1px solid var(--violet-d);background:transparent;color:var(--violet-d);
+  padding:9px 18px;transition:.35s;flex:0 0 auto}
+.copybtn:hover{background:var(--violet-d);color:#fff}
+.copybtn.done{background:var(--mint-d);border-color:var(--mint-d);color:#fff}
+.copybox .cbbody{padding:20px;font-size:15.5px;line-height:1.7;color:var(--ink);font-weight:300}
+.copybox .cbbody p{margin-bottom:12px}
+.copybox .cbbody p:last-child{margin-bottom:0}
+.copybox .cbbody a{color:var(--violet-d);text-decoration:underline;word-break:break-all}
+.copybox .cbbody .ic{display:inline-block;font-size:13px;line-height:1;margin-right:7px;
+  vertical-align:2px;font-weight:400}
+.ic-r{color:var(--rose-d)}
+.ic-g{color:var(--gold-d)}
+.ic-v{color:var(--violet-d)}
+.copybox .cbbody .ph{color:var(--violet-d);font-weight:500;
+  background:rgba(139,79,212,.1);padding:1px 7px;border:1px dashed rgba(139,79,212,.42)}
+.copybox .cbnote{padding:14px 20px;border-top:1px dashed rgba(76,67,96,.24);
+  font-size:14px;color:var(--ink-s);font-style:italic}
+
+/* ── ДИАЛОГ ── */
+.dlg{border:1px solid rgba(76,67,96,.2);background:rgba(252,251,254,.88);padding:24px 22px}
+.dlg .turn{margin-bottom:16px}
+.dlg .turn:last-child{margin-bottom:0}
+.dlg .who{font-family:var(--sans);font-size:10px;letter-spacing:.28em;text-transform:uppercase;
+  font-weight:600;display:block;margin-bottom:6px}
+.dlg .them .who{color:var(--sky-d)}
+.dlg .you .who{color:var(--violet-d)}
+.dlg .msg{font-size:16px;font-weight:300;padding:14px 18px;line-height:1.6}
+.dlg .them .msg{background:rgba(127,178,232,.14);color:var(--ink-m)}
+.dlg .you .msg{background:rgba(139,79,212,.12);color:var(--ink)}
+
+/* ── ПЛОЩАДКИ ── */
+.plat{background:var(--panel);border:1px solid var(--line);margin-bottom:14px;
+  backdrop-filter:blur(8px);transition:border-color .3s,background .3s}
+.plat:has(.p-head[aria-expanded="true"]){border-color:var(--line-str);
+  background:linear-gradient(160deg,rgba(240,196,111,.12),rgba(255,255,255,.82))}
+.p-head{display:flex;width:100%;text-align:left;background:transparent;border:none;font:inherit;
+  color:inherit;cursor:pointer;padding:24px 22px;align-items:center;gap:14px;flex-wrap:wrap;
+  -webkit-tap-highlight-color:transparent}
+.p-head .pt2{font-family:var(--serif);font-size:clamp(34px,8.5vw,46px);font-weight:400;flex:1 1 auto;min-width:110px;
+  background:var(--g-main);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}
+.p-head .depth{font-family:var(--sans);font-size:10px;letter-spacing:.22em;text-transform:uppercase;
+  color:#8a6420;font-weight:600;padding:6px 12px;background:rgba(240,196,111,.3)}
+.p-head .plus{position:static;flex:0 0 auto}
+.p-head[aria-expanded="true"] .plus{transform:rotate(135deg)}
+.plat .inner{padding:0 22px 26px}
+.plat .who{font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.45;
+  color:var(--ink-m);font-weight:400;margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.plat .row{margin-bottom:22px}
+.plat ul{list-style:none}
+.plat li{padding:5px 0 5px 20px;position:relative;font-size:15.5px;color:var(--ink-m);font-weight:300}
+.plat li::before{content:'◇';position:absolute;left:0;top:7px;font-size:8px;color:var(--gold-d)}
+.plat li b{color:var(--ink);font-weight:500}
+.plat .warn{padding:16px 20px;border-left:3px solid var(--gold-d);background:rgba(240,196,111,.2);
+  font-size:15px;color:var(--ink-m);font-weight:300}
+.plat .warn b{color:#8a6420;font-weight:600}
+
+/* ── ШАГИ ── */
+.mstep{display:flex;gap:16px;padding:22px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.mstep:last-child{border-bottom:none}
+.mstep .n{font-family:var(--serif);font-style:italic;font-size:36px;line-height:1;
+  flex:0 0 auto;min-width:42px;font-weight:500}
+.mstep h3{font-size:28px;font-weight:500;margin-bottom:8px}
+.mstep p{color:var(--ink-m);font-size:15.5px;font-weight:300}
+.mstep p + p{margin-top:8px}
+
+/* ── АКЦЕНТ ── */
+.accent{padding:30px 24px;border:1px solid rgba(139,79,212,.28);
+  background:linear-gradient(150deg,rgba(180,127,238,.2),rgba(239,127,168,.18) 50%,rgba(240,196,111,.22))}
+.accent h3{font-size:clamp(30px,7.5vw,44px);font-weight:400;margin-bottom:18px}
+.accent .pt{display:flex;gap:14px;padding:16px 0;align-items:flex-start;border-bottom:1px solid rgba(179,45,97,.16)}
+.accent .pt:last-child{border-bottom:none}
+.accent .pt .dot{width:10px;height:10px;flex:0 0 auto;margin-top:11px;border-radius:50%}
+.accent .pt b{display:block;font-family:var(--serif);font-size:24px;font-weight:500;margin-bottom:4px;line-height:1.18}
+.accent .pt span{color:var(--ink-m);font-size:15.5px;font-weight:300}
+
+ul.plain{list-style:none}
+ul.plain li{padding:6px 0 6px 22px;position:relative;font-size:15.5px;color:var(--ink-m);font-weight:300}
+ul.plain li::before{content:'◇';position:absolute;left:0;top:8px;font-size:9px;color:var(--rose)}
+ul.plain li b{color:var(--ink);font-weight:500}
+ul.strong li{font-size:17px;color:var(--ink);font-weight:400;padding:11px 0 11px 24px;
+  border-bottom:1px solid rgba(179,45,97,.12)}
+ul.strong li:last-child{border-bottom:none}
+ul.strong li::before{content:'◈';color:var(--violet-d);font-size:11px;top:13px}
+
+.week{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.day{border:1px solid var(--line);padding:22px;background:linear-gradient(150deg,rgba(248,195,154,.2),rgba(255,255,255,.7))}
+.day .d{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:#8a6420;font-weight:600;display:block;margin-bottom:10px}
+.day p{font-size:15px;color:var(--ink-m);font-weight:300}
+
+
+.end{text-align:center;padding:80px 0 110px;position:relative}
+.end::before{content:'';position:absolute;inset:-10% -30% 0;z-index:-1;
+  background:radial-gradient(ellipse at 50% 40%,rgba(239,127,168,.3),rgba(240,196,111,.18) 40%,transparent 70%)}
+.end .line{font-size:clamp(31px,8vw,48px);line-height:1.2;margin:28px auto;max-width:640px;font-weight:400}
+.end p.t{color:var(--ink-m);font-weight:300;max-width:440px;margin:0 auto}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .85s ease,transform .85s ease}
+.rv.in{opacity:1;transform:none}
+
+@media(min-width:720px){
+  body{font-size:17px}
+  .main{padding:0 30px}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .flow{grid-template-columns:repeat(3,1fr)}
+  .lvl .pair{grid-template-columns:1fr 1.4fr;gap:28px}
+  .lvl .top{padding:28px 30px}
+  .lvl .in{padding:26px 30px 30px}
+  section{padding:64px 0}
+  .sec-head{padding-top:38px;margin-bottom:34px}
+  .card,.rule,.yn,.awake,.step,.stop,.accent,.toc,.post,.dlg{padding:32px}
+  .p-head{padding:28px 30px}
+  .plat .inner{padding:0 30px 30px}
+  .open-card{padding:24px 26px}
+  .plus{top:29px;right:26px}
+  .panel .inner-p{padding:0 26px 26px}
+  .mstep{gap:22px}
+  .mstep .n{font-size:42px;min-width:56px}
+  .toc .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .toc .grp{margin-bottom:0}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="brandbar"><span class="w">Meta Alchemy</span></div>
+<div class="bar" id="bar"></div>
+<div class="atmos"></div>
+<a href="#map" class="tomap" id="tomap">К карте</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><radialGradient id="hf" cx="42%" cy="34%" r="76%">
+    <stop offset="0%" stop-color="#fce0ec"/><stop offset="38%" stop-color="#f6a9c6"/>
+    <stop offset="72%" stop-color="#ef85ac"/><stop offset="100%" stop-color="#e77aa4"/>
+  </radialGradient></defs>
+</svg>
+
+<!-- ОБЛОЖКА -->
+<header class="main cover">
+  <div class="lockup">
+    <div class="r"><i></i><i></i></div>
+    <span class="w">Meta Alchemy</span>
+  </div>
+  <div class="hwrap" style="margin-top:20px">
+    <div class="aura"></div>
+    <svg class="heart heart--big" viewBox="0 0 32 30" aria-hidden="true"><path d="M16 28C16 28 2 19.5 2 10.5C2 5.8 5.6 2 10 2C12.8 2 15 3.6 16 5.8C17 3.6 19.2 2 22 2C26.4 2 30 5.8 30 10.5C30 19.5 16 28 16 28Z"/></svg>
+  </div>
+  <h1 class="grad">Живое поле<br>любви</h1>
+  <p class="sub">Гайд проводника по контенту и сопровождению</p>
+  <p class="kick grad-v">Люди идут не за информацией,<br>они идут за энергией.</p>
+  <span class="tag">Для проводников поля</span>
+  <div class="cue">
+    <span class="t">Листай вниз</span>
+    <svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 V20 M5 13 L12 20.5 L19 13"/></svg>
+  </div>
+</header>
+
+<!-- КАРТА -->
+<section class="main" id="map">
+  <div class="toc rv">
+    <h2 class="serif grad">Карта гайда</h2>
+    <div class="cols">
+      <div class="grp g1">
+        <span class="gt">Часть I · Как говорить</span>
+        <a href="#s1">Глубина контента</a>
+        <a href="#s2">«Вы в соединении?»</a>
+        <a href="#s5">Боли аудитории</a>
+        <a href="#s8v">Визуал</a>
+        <a href="#s8">Площадки</a>
+      </div>
+      <div class="grp g2">
+        <span class="gt">Часть II · Как вести</span>
+        <a href="#s10">Путь человека</a>
+        <a href="#s11">Продажи</a>
+      </div>
+      <div class="grp g3">
+        <span class="gt">Опора</span>
+        <a href="#s12">Границы</a>
+        <a href="#s14c">Консультации</a>
+        <a href="#s14r">Отдых и ресурс</a>
+        <a href="#s13">Когда трудно</a>
+        <a href="#s14">Ритм</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ПРАВИЛО -->
+<section class="main">
+  <div class="rule rv">
+    <div class="div"><i></i><svg class="heart heart--sm" viewBox="0 0 32 30" aria-hidden="true"><path d="M16 28C16 28 2 19.5 2 10.5C2 5.8 5.6 2 10 2C12.8 2 15 3.6 16 5.8C17 3.6 19.2 2 22 2C26.4 2 30 5.8 30 10.5C30 19.5 16 28 16 28Z"/></svg><i></i></div>
+    <p class="big serif grad">Живое побеждает красивое</p>
+    <p class="t">Информации полно везде. <span class="hl">Люди приходят за человеком, который прошёл то же самое</span> и говорит об этом честно.</p>
+  </div>
+</section>
+
+<!-- ЧАСТЬ I -->
+<div class="main part rv">
+  <span class="pn grad">Часть I</span>
+  <h2 class="serif grad">Как говорить<br>и проявляться</h2>
+  <p>О чём и как вести соцсети, чтобы вас слышали незнакомые люди.</p>
+  <span class="ln" style="background:linear-gradient(90deg,transparent,var(--rose-d),transparent)"></span>
+</div>
+
+<div class="z-content">
+
+<!-- 01 -->
+<section class="main" id="s1">
+  <div class="sec-head rv">
+    <span class="sec-num serif grad">Раздел 01 · Главное</span>
+    <h2 class="serif grad">Три уровня глубины</h2>
+    <p class="lead">Один и тот же смысл нельзя говорить всем одинаково.<br><br>
+      <b>Незнакомому человеку мы говорим про боль.</b><br>
+      <b>Тому, кто читает нас месяц — про механизм.</b><br>
+      <b>Своему — про пробуждение.</b>
+    </p>
+  </div>
+
+  <div class="rv">
+
+    <div class="lvl">
+      <div class="top">
+        <span class="rn grad">I</span><h3 class="serif grad">Вход</h3>
+        <span class="goal">Чтобы человек узнал себя за три секунды</span>
+      </div>
+      <div class="in">
+        <p class="txt">Только про боль. <span class="hl-r">Никакой теории, никаких чакр, никакого «поля».</span> Человек ещё не знает тебя и не поверит ни одному сложному слову. Он должен подумать одно: «это про меня, откуда она знает».</p>
+        <div class="pair">
+          <div><h4 class="mid">Где</h4>
+            <ul><li>TikTok</li><li>Reels в Instagram</li><li>Threads</li></ul></div>
+          <div><h4 class="mid">О чём</h4>
+            <ul>
+              <li>Он молчит</li><li>Он с другой</li><li>Я не могу отпустить</li>
+              <li>Сколько ещё ждать</li><li>Мне физически плохо</li>
+              <li>Я потеряла себя</li><li>Мне некому это рассказать</li>
+            </ul></div>
+        </div>
+        <p class="say">Я знаю это чувство, когда открываешь переписку в сотый раз и ищешь, что ты сделала не так.</p>
+      </div>
+    </div>
+
+    <div class="lvl">
+      <div class="top">
+        <span class="rn grad">II</span><h3 class="serif grad">Узнавание</h3>
+        <span class="goal">Показать, почему всё именно так</span>
+      </div>
+      <div class="in">
+        <p class="txt">Человек уже почувствовал, что ты его понимаешь. Теперь дай механизм: что за этим стоит и почему повторяется. Здесь можно вводить первые понятия — программа, сепарация, зеркало. Простыми словами, через пример из жизни.</p>
+        <div class="pair">
+          <div><h4 class="mid">Где</h4>
+            <ul><li>Посты в Instagram</li><li>YouTube</li><li>Telegram</li></ul></div>
+          <div><h4 class="mid">О чём</h4>
+            <ul>
+              <li>Мужская и женская энергия внутри тебя</li>
+              <li>Зависимость или любовь</li>
+              <li>Что такое сепарация и зачем она</li>
+              <li>Почему контроль не помогает</li>
+              <li>Родовые и детские программы</li>
+              <li>Почему повторяется один сценарий</li>
+            </ul></div>
+        </div>
+        <p class="say">Дело было не в нём. Внутри меня работала программа, которую я не видела.</p>
+      </div>
+    </div>
+
+    <div class="lvl">
+      <div class="top">
+        <span class="rn grad">III</span><h3 class="serif grad">Пробуждение</h3>
+        <span class="goal">Показать, ради чего вообще этот путь</span>
+      </div>
+      <div class="in">
+        <p class="txt">Только для тёплых. Здесь можно говорить о душе, о едином поле, о смерти старой личности, о служении. Человек с холодной аудитории не поймёт и уйдёт. <span class="hl-v">Не начинай отсюда никогда.</span></p>
+        <div class="pair">
+          <div><h4 class="mid">Где</h4>
+            <ul><li>Telegram</li><li>Длинные ролики</li><li>Эфиры</li></ul></div>
+          <div><h4 class="mid">О чём</h4>
+            <ul>
+              <li>Разделение как инициация</li><li>Любовь без объекта</li>
+              <li>Внутреннее единство</li><li>Растворение эго</li>
+              <li>Предназначение и служение</li>
+            </ul></div>
+        </div>
+        <p class="say">Эта связь пришла не за тем, чтобы дать мне его. Она пришла, чтобы вернуть мне меня.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="accent rv" style="margin-top:16px;text-align:center">
+    <h3 class="serif grad-v" style="margin-bottom:12px">Главная ошибка — начинать с третьего уровня</h3>
+    <p style="color:var(--ink-m);font-weight:300">Когда женщина в боли слышит «прими и отпусти, это твоё пробуждение» — она чувствует себя брошенной. <span class="hl-r">Сначала признай боль. Смысл — потом.</span></p>
+  </div>
+</section>
+
+<!-- 02 · СЕПАРАЦИЯ -->
+<section class="main" id="s2">
+  <div class="sec-head rv">
+    <span class="sec-num serif grad">Раздел 02 · Самый частый вопрос</span>
+    <h2 class="serif grad">«А вы сами<br>в соединении?»</h2>
+    <p class="lead">Этот вопрос прилетит каждой. И он обычно не про любопытство — за ним стоит проверка: <b>имеешь ли ты право говорить.</b></p>
+  </div>
+
+  <div class="accent rv" style="margin-bottom:16px">
+    <h3 class="serif grad-v">Главное, что нужно понять самой</h3>
+    <p style="color:var(--ink-m);font-weight:300;margin-bottom:14px">Сепарация — не провал и не доказательство некомпетентности. Это <span class="hl-v">закономерный этап пути,</span> через который проходит почти каждый.</p>
+    <p style="color:var(--ink-m);font-weight:300">Ты передаёшь коды не из точки, где всё закончилось. Ты передаёшь их из точки, где идёшь. И именно поэтому тебя слышат: ты рядом с человеком, а не сверху.</p>
+  </div>
+
+  <div class="card rv" style="margin-bottom:14px">
+    <h3 class="serif grad big">Откуда берётся неловкость</h3>
+    <p style="color:var(--ink-m);font-weight:300;margin-bottom:12px">В сети сложился миф: если ты не в физическом союзе — значит, у тебя «не получилось», и слушать тебя незачем. Отсюда два соблазна, и оба разрушительные.</p>
+    <p style="color:var(--ink-m);font-weight:300;margin-bottom:12px"><b style="font-weight:500;color:var(--ink)">Первый</b> — приукрасить и сказать, что вы вместе. Это вскроется, и вместе с ним вскроется всё остальное.</p>
+    <p style="color:var(--ink-m);font-weight:300"><b style="font-weight:500;color:var(--ink)">Второй</b> — начать оправдываться: «да, мы в сепарации, но вообще-то…». Оправдание само подтверждает, что тут есть чего стыдиться.</p>
+  </div>
+
+  <div class="card rv" style="margin-bottom:14px">
+    <h3 class="serif grad big">Как отвечать</h3>
+    <p style="color:var(--ink-m);font-weight:300;margin-bottom:16px">Не отрицай и не оправдывайся. Просто <span class="hl">переведи разговор из точки «где вы» в точку «куда идёте».</span> Это не уловка — это точнее по сути: путь Близнецовых Пламён и правда измеряется движением, а не штампом.</p>
+    <h4 class="mid">Тёплые формулировки</h4>
+    <ul class="plain soft" style="margin-bottom:18px">
+      <li>Мы на пути к единству</li>
+      <li>Наши души идут к единству</li>
+      <li>Мы уже на пути друг к другу</li>
+      <li>Идём по пути соединения</li>
+      <li>Движемся навстречу союзу</li>
+      <li>Наша связь проходит этап соединения</li>
+      <li>Связь развивается на пути к союзу</li>
+      <li>Поддерживаем связь на пути к союзу</li>
+      <li>Вместе проходим путь души</li>
+      <li>Проходим совместную трансформацию</li>
+      <li>Проживаем путь к единству</li>
+      <li>Проходим путь, ведущий к союзу</li>
+      <li>Следуем пути любви и единства</li>
+      <li>Следуем пути Близнецового Пламени</li>
+      <li>Идём к осознанному союзу</li>
+      <li>Наш путь ещё продолжается</li>
+    </ul>
+    <h4 class="mid">Если хочется звучать как термин поля</h4>
+    <ul class="plain">
+      <li>В процессе соединения душ</li>
+      <li>В активной связи Близнецового Пламени</li>
+      <li>В процессе квантового соединения</li>
+      <li>В пространстве единства</li>
+      <li>На этапе подготовки к союзу</li>
+      <li>На этапе выравнивания перед союзом</li>
+      <li>Проходим этапы воссоединения</li>
+      <li>В процессе воссоединения</li>
+    </ul>
+  </div>
+
+  <div class="post rv" style="margin-bottom:14px">
+    <span class="pl pl2">Как это звучит целиком</span>
+    <div class="txt">
+      <p>Мы на пути к единству. Наша связь сейчас проходит свой этап, и я прохожу его вместе с ней.</p>
+      <p>Я не рассказываю тебе из точки, где всё сложилось. Я рассказываю из дороги — и поэтому знаю, каково тебе прямо сейчас.</p>
+    </div>
+    <p class="why"><b>Почему так:</b> нет ни вранья, ни оправданий. Есть спокойная позиция, из которой становится понятно, почему тебя стоит слушать именно сейчас.</p>
+  </div>
+
+  <div class="grid grid-2 rv">
+    <div class="yn yes">
+      <h3 class="serif grad-w">Работает</h3>
+      <ul>
+        <li>Спокойный тон, без объяснений и «но»</li>
+        <li>Честность про то, что путь идёт</li>
+        <li>Свой опыт этапа, который ты уже прошла</li>
+        <li>Возврат внимания к человеку и его боли</li>
+      </ul>
+    </div>
+    <div class="yn no">
+      <h3 class="serif grad">Не работает</h3>
+      <ul>
+        <li>Говорить, что вы в союзе, если это не так</li>
+        <li>Оправдываться и доказывать свою ценность</li>
+        <li>Обесценивать вопрос: «это неважно»</li>
+        <li>Обещать, что у вас скоро всё сложится</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="main" id="s3x">
+  <div class="sec-head rv">
+    <span class="sec-num serif grad">Раздел 03 · Проверка</span>
+    <h2 class="serif grad">Что цепляет,<br>а что нет</h2>
+  </div>
+  <div class="grid grid-2 rv">
+    <div class="yn yes">
+      <h3 class="serif grad-w">Работает</h3>
+      <ul>
+        <li>Твоя история. Как было именно у тебя</li>
+        <li>То, что болит прямо сейчас</li>
+        <li>То, что уже прожито тобой до конца</li>
+        <li>Ошибки, за которые стыдно</li>
+        <li>Конкретика: дни, слова, ситуации</li>
+        <li>Одна мысль на один пост</li>
+      </ul>
+    </div>
+    <div class="yn no">
+      <h3 class="serif grad">Не работает</h3>
+      <ul>
+        <li>Пересказ теории про БП</li>
+        <li>Чужие цитаты и красивые картинки</li>
+        <li>«Просто отпусти, и всё придёт»</li>
+        <li>Позиция «я всё прошла, а ты нет»</li>
+        <li>Обещания соединения к сроку</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="main" id="s3">
+  <div class="sec-head rv">
+    <span class="sec-num serif grad">Раздел 04 · Формула</span>
+    <h2 class="serif grad">Любой живой пост</h2>
+    <p class="lead">Три шага. Работает и в тексте, и в видео.</p>
+  </div>
+  <div class="flow rv">
+    <div class="step s1">
+      <span class="n grad">I</span><b>Момент</b>
+      <span class="d">Один эпизод из твоей жизни. Не вся история — один момент.</span>
+    </div>
+    <div class="step s2">
+      <span class="n grad-w">II</span><b>Что открылось</b>
+      <span class="d">Что ты поняла про него — и что поняла про себя. Не оценка, а увиденное.</span>
+    </div>
+    <div class="step s3">
+      <span class="n grad-v">III</span><b>Озарение</b>
+      <span class="d">Что ты решила делать с этой болью. Куда развернулась.</span>
+    </div>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="main" id="s4">
+  <div class="sec-head rv">
+    <span class="sec-num serif grad">Раздел 05 · Разбор</span>
+    <h2 class="serif grad">Пример поста<br>целиком</h2>
+    <p class="lead">Тема — контроль. Уровень I. Подойдёт в Telegram и постом в Instagram, а первый блок — готовый сценарий для Reels.</p>
+  </div>
+
+  <div class="post rv" style="margin-bottom:14px">
+    <span class="pl pl1">Момент</span>
+    <div class="txt">
+      <p>Я знала, во сколько он ложится спать.</p>
+      <p>Не потому что он говорил. Потому что я смотрела, когда он был в сети последний раз. Каждый вечер. Иногда по два раза — вдруг я ошиблась.</p>
+      <p>Потом научилась определять по скорости ответа, в каком он настроении. Разбирала точки в конце сообщений. Три месяца я жила как аналитик с одним объектом исследования.</p>
+    </div>
+    <p class="why"><b>Почему так:</b> ни слова про энергии и близнецов. Только конкретика — время, экран, точки в конце сообщений. Человек читает и узнаёт себя.</p>
+  </div>
+
+  <div class="post rv" style="margin-bottom:14px">
+    <span class="pl pl2">Что открылось</span>
+    <div class="txt">
+      <p>А потом я поймала себя на мысли: я не помню, что было в моём дне.</p>
+      <p>Помнила его онлайн. Помнила, что он лайкнул. Помнила, сколько прошло между «прочитано» и ответом. Свой день не помнила совсем.</p>
+      <p>И до меня дошло: я не следила за ним. Я так пыталась справиться со страхом. Пока я всё знаю — мне вроде бы не страшно. Это была не любовь. Это была попытка не сойти с ума.</p>
+    </div>
+    <p class="why"><b>Почему так:</b> механизм появляется по-человечески, без терминов. Не «программа контроля», а «попытка не сойти с ума».</p>
+  </div>
+
+  <div class="post rv" style="margin-bottom:14px">
+    <span class="pl pl3">Озарение</span>
+    <div class="txt">
+      <p>Я не бросила проверять за один день. Я сделала другое.</p>
+      <p>Каждый раз, когда рука тянулась к телефону, я задавала себе один вопрос: <i>чего мне сейчас страшно?</i> И отвечала честно. Страшно, что я не нужна. Страшно, что зря жду.</p>
+      <p>Оказалось, проверять хочется не его. Хочется, чтобы кто-то сказал: с тобой всё в порядке.</p>
+      <p>Это могла сказать только я.</p>
+      <p>А ты что ищешь, когда открываешь его страницу?</p>
+    </div>
+    <p class="why"><b>Почему так:</b> дано конкретное решение — один вопрос на сегодня. И финальный вопрос читателю, который поднимает комментарии.</p>
+  </div>
+
+  <div class="accent rv">
+    <h3 class="serif grad-v">Что тут сработало</h3>
+    <div class="pt"><span class="dot" style="background:var(--gold-d)"></span>
+      <div><b>Стыдная деталь</b><span>«Разбирала точки в конце сообщений». Такие детали дают узнавание — красивые обобщения не дают.</span></div></div>
+    <div class="pt"><span class="dot" style="background:var(--violet-d)"></span>
+      <div><b>Решение, а не мораль</b><span>Не «полюби себя», а один конкретный вопрос, который можно задать себе прямо сейчас.</span></div></div>
+  </div>
+</section>
+
+<!-- ПЕРЕДЫШКА -->
+<section class="main breath">
+  <p class="q serif grad rv">Твоя история — это и есть твой контент</p>
+  <span class="u rv">Meta Alchemy</span>
+</section>
+
+<!-- 05 -->
+<section class="main" id="s5">
+  <div class="sec-head rv">
+    <span class="sec-num serif grad">Раздел 06 · Уровень I</span>
+    <h2 class="serif grad">Что болит<br>у людей</h2>
+    <p class="lead">Одиннадцать живых тем. Курсивом — как об этом говорят сами. <b>Нажми на плюсик</b>, чтобы открыть, о чём говорить.</p>
+  </div>
+  <div class="grid grid-2 rv">
+
+    <div class="acc"><button class="open-card" type="button" aria-expanded="false" aria-controls="p1"><span class="plus"></span>
+      <span class="oc-t serif">Молчание</span><span class="oc-s">Он не пишет уже месяц</span></button>
+      <div class="panel" id="p1"><div class="inner-p"><p>Самая частая боль. Говори о том, что происходит внутри женщины в тишине: как разум достраивает смыслы, как минуты растягиваются. <span class="hl-r">Не объясняй его — объясняй её.</span></p></div></div>
+    </div>
+
+    <div class="acc"><button class="open-card" type="button" aria-expanded="false" aria-controls="p2"><span class="plus"></span>
+      <span class="oc-t serif">Он с другой</span><span class="oc-s">У него теперь она</span></button>
+      <div class="panel" id="p2"><div class="inner-p"><p>Самая больная. Через эту ситуацию затирается эго — та часть, которая знает себя только через «выбрана» и «лучше неё». Объясняй мягко: боль не в ней, а в том, что рушится опора на чужой выбор. Дальше — про право быть собой без сравнения.</p></div></div>
+    </div>
+
+    <div class="acc"><button class="open-card" type="button" aria-expanded="false" aria-controls="p3"><span class="plus"></span>
+      <span class="oc-t serif">Сомнение</span><span class="oc-s">А это вообще БП или я придумала?</span></button>
+      <div class="panel" id="p3"><div class="inner-p"><p>Люди боятся ошибиться и потерять годы. Дай честные признаки — и честное «может оказаться, что не он». Именно эта честность отличает тебя от рынка.</p></div></div>
+    </div>
+
+    <div class="acc"><button class="open-card" type="button" aria-expanded="false" aria-controls="p4"><span class="plus"></span>
+      <span class="oc-t serif">Зависимость</span><span class="oc-s">Я не могу без него дышать</span></button>
+      <div class="panel" id="p4"><div class="inner-p"><p>Разница между любовью и зависимостью — тема с самым большим откликом. Расскажи, как ты отличала это у себя и по каким признакам поняла.</p></div></div>
+    </div>
+
+    <div class="acc"><button class="open-card" type="button" aria-expanded="false" aria-controls="p5"><span class="plus"></span>
+      <span class="oc-t serif">Ожидание</span><span class="oc-s">Сколько мне ещё ждать?</span></button>
+      <div class="panel" id="p5"><div class="inner-p"><p>Про жизнь, которая проходит мимо. <span class="hl-r">Не давай сроков — никогда.</span> Говори про то, чем женщине наполниться самой: развернуться к себе полностью, вернуть себе тело, дело, желания. Убрать зацепку — и ожидание растворяется само.</p></div></div>
+    </div>
+
+    <div class="acc"><button class="open-card" type="button" aria-expanded="false" aria-controls="p6"><span class="plus"></span>
+      <span class="oc-t serif">Потеря себя</span><span class="oc-s">Я не помню, кто я без него</span></button>
+      <div class="panel" id="p6"><div class="inner-p"><p>Хобби, друзья, работа, тело — всё ушло в связь. Очень откликается, потому что признать это стыдно. Назови вслух то, о чём молчат.</p></div></div>
+    </div>
+
+    <div class="acc"><button class="open-card" type="button" aria-expanded="false" aria-controls="p7"><span class="plus"></span>
+      <span class="oc-t serif">Контроль</span><span class="oc-s">Я просто хочу понимать, что происходит</span></button>
+      <div class="panel" id="p7"><div class="inner-p"><p>Проверки, разбор каждого слова, таро по три раза в день. Показывай механизм спокойно — контроль это не характер, а способ выжить в тревоге. И обязательно дай конкретное решение: что делать вместо этого в момент, когда тянет проверить.</p></div></div>
+    </div>
+
+    <div class="acc"><button class="open-card" type="button" aria-expanded="false" aria-controls="p8"><span class="plus"></span>
+      <span class="oc-t serif">Ревность</span><span class="oc-s">Не могу перестать смотреть её страницу</span></button>
+      <div class="panel" id="p8"><div class="inner-p"><p>Третьи лица, сравнение, женская конкуренция. Здесь особенно важна честность без осуждения — почти каждая делала то же самое.</p></div></div>
+    </div>
+
+    <div class="acc"><button class="open-card" type="button" aria-expanded="false" aria-controls="p9"><span class="plus"></span>
+      <span class="oc-t serif">Тело</span><span class="oc-s">Почему мне физически больно?</span></button>
+      <div class="panel" id="p9"><div class="inner-p"><p>Бессонница, ком в груди, паника, сердцебиение. Это ищут в поиске и не находят живых ответов. Расскажи, как это проживалось у тебя и что помогало.</p></div></div>
+    </div>
+
+    <div class="acc"><button class="open-card" type="button" aria-expanded="false" aria-controls="p10"><span class="plus"></span>
+      <span class="oc-t serif">Одиночество пути</span><span class="oc-s">Мне некому это рассказать</span></button>
+      <div class="panel" id="p10"><div class="inner-p"><p>Подруги не понимают, семья крутит у виска. Отсюда рождается потребность в поле и комьюнити — и отсюда самый естественный переход в Мета Алхимию.</p></div></div>
+    </div>
+
+    <div class="acc"><button class="open-card" type="button" aria-expanded="false" aria-controls="p11"><span class="plus"></span>
+      <span class="oc-t serif">Жизнь на паузе</span><span class="oc-s">Я всё бросила ради этого пути</span></button>
+      <div class="panel" id="p11"><div class="inner-p"><p>Деньги, работа, здоровье отложены «до соединения». Важнейшая тема — и почти никто не говорит о ней прямо. Скажи ты.</p></div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 06 -->
+<section class="main" id="s6">
+  <div class="sec-head rv">
+    <span class="sec-num serif grad">Раздел 07 · Уровень III</span>
+    <h2 class="serif grad">Темы<br>пробуждения</h2>
+    <p class="lead">Говори об этом там, где тебя уже знают. И <b>всегда после того, как признала боль.</b></p>
+  </div>
+  <div class="grid grid-2 rv">
+
+    <div class="awake hi"><h3 class="serif grad-v">Внутреннее единство</h3>
+      <p>Главная тема пути. Внутри каждого — мужское и женское, и они разорваны: одна часть требует, другая прячется. Всё, что происходит снаружи, — отражение этого разрыва. <span class="hl-v">Пока внутри война, снаружи не может быть мира.</span></p></div>
+
+    <div class="awake hi"><h3 class="serif grad-v">Куда ведёт эта связь</h3>
+      <p>Близнецовое Пламя не про то, чтобы найти половину. Оно про то, чтобы перестать быть половиной. Связь устроена так, что все другие опоры отваливаются — и остаётся единственная, внутренняя.</p></div>
+
+    <div class="awake"><h3 class="serif grad">Разделение как инициация</h3>
+      <p>Расставание — не наказание и не ошибка. Это точка, где женщина остаётся наедине с собой и наконец слышит себя. Всё, что рушится, рушится по адресу.</p></div>
+
+    <div class="awake"><h3 class="serif grad">Он — зеркало</h3>
+      <p>Он показывает ровно то, что ты в себе не видишь. <span class="hl">Пока ты меняешь его, зеркало не меняется.</span> Отсюда — самый честный вопрос: что во мне сейчас отражается?</p></div>
+
+    <div class="awake"><h3 class="serif grad">Любовь без объекта</h3>
+      <p>Момент, когда любовь перестаёт быть про него. Она остаётся, но больше ничего не требует. Это точка, где связь перестаёт ранить.</p></div>
+
+    <div class="awake"><h3 class="serif grad">Растворение контроля</h3>
+      <p>Путь устроен так, что управлять им невозможно. Именно эта невозможность и растворяет эго — не практики, а сдача. Здесь начинается доверие.</p></div>
+
+    <div class="awake"><h3 class="serif grad">Служение и предназначение</h3>
+      <p>Почти каждая, кто прошла путь, начинает вести других. Не потому что решила, а потому что прожитое ищет выхода. Так и рождаются проводники.</p></div>
+
+  </div>
+</section>
+
+<!-- 07 -->
+<section class="main" id="s7">
+  <div class="sec-head rv">
+    <span class="sec-num serif grad">Раздел 08 · Запросы</span>
+    <h2 class="serif grad">О чём спрашивают</h2>
+    <p class="lead">Один вопрос — один ролик или пост. Не знаешь, о чём снимать сегодня — бери отсюда.</p>
+  </div>
+  <div class="qs rv">
+    <span class="q1">Почему он молчит?</span><span class="q2">Он вернётся?</span>
+    <span class="q3">Это БП или зависимость?</span><span class="q4">Сколько длится сепарация?</span>
+    <span class="q5">Как понять, что связь настоящая?</span><span class="q6">Он чувствует то же самое?</span>
+    <span class="q2">Как отпустить и не потерять себя?</span><span class="q1">Что делать с его новой женщиной?</span>
+    <span class="q4">Почему мне так плохо физически?</span><span class="q3">Можно ли ускорить соединение?</span>
+    <span class="q6">А если я ошиблась и это не он?</span><span class="q5">Как перестать проверять его страницы?</span>
+    <span class="q1">Почему не получается с другими?</span><span class="q2">Что делать, если он женат?</span>
+    <span class="q3">Зачем мне вообще дана эта связь?</span>
+  </div>
+</section>
+
+<!-- 08 · ВИЗУАЛ -->
+<section class="main" id="s8v">
+  <div class="sec-head rv">
+    <span class="sec-num serif grad">Раздел 09 · Визуал</span>
+    <h2 class="serif grad">Как это должно<br>выглядеть</h2>
+    <p class="lead">Правило то же, что и в тексте: <b>живое побеждает вылизанное.</b> Снятое на телефон у окна работает лучше студии — потому что человек верит тому, что похоже на его собственную жизнь.</p>
+  </div>
+
+  <div class="grid grid-3 rv" style="margin-bottom:16px">
+    <div class="card" style="background:linear-gradient(150deg,rgba(239,127,168,.2),rgba(255,255,255,.7))">
+      <h3 class="serif grad" style="font-size:29px;margin-bottom:10px">Живая съёмка</h3>
+      <p style="color:var(--ink-m);font-weight:300;font-size:15.5px"><b>Основа всего.</b> Телефон, дневной свет, кухня, машина, утро. Лицо в кадре, живая речь. Именно это сейчас смотрят и именно этому верят.</p>
+    </div>
+    <div class="card" style="background:linear-gradient(150deg,rgba(240,196,111,.22),rgba(255,255,255,.7))">
+      <h3 class="serif grad-w" style="font-size:29px;margin-bottom:10px">Студия</h3>
+      <p style="color:var(--ink-m);font-weight:300;font-size:15.5px"><b>Можно, если хочется.</b> Красивая съёмка радует и поднимает — делай. Но это не самоцель и не условие: без неё всё работает. Не откладывай выход из-за того, что «нет хороших фото».</p>
+    </div>
+    <div class="card" style="background:linear-gradient(150deg,rgba(180,127,238,.2),rgba(255,255,255,.7))">
+      <h3 class="serif grad-v" style="font-size:29px;margin-bottom:10px">Картинки и ИИ</h3>
+      <p style="color:var(--ink-m);font-weight:300;font-size:15.5px"><b>Для оформления.</b> Обложки, фоны, абстрактные иллюстрации к постам — можно генерировать. Но ИИ не заменяет твоё лицо и твой голос, только обрамляет их.</p>
+    </div>
+  </div>
+
+  <div class="card rv" style="margin-bottom:14px">
+    <h3 class="serif grad big">Минимум, ниже которого не опускаемся</h3>
+    <ul class="plain strong">
+      <li>Свет в лицо, а не в спину. Проще всего — сесть напротив окна днём</li>
+      <li>Чистый звук. Тихая комната важнее хорошей камеры</li>
+      <li>Вертикаль для коротких видео, горизонт для YouTube</li>
+      <li>Камера не трясётся: обопри телефон обо что-нибудь</li>
+      <li>За спиной не бардак. Не идеально — просто спокойно</li>
+    </ul>
+  </div>
+
+  <div class="card rv" style="margin-bottom:14px">
+    <h3 class="serif grad big">Чего не делаем</h3>
+    <ul class="plain strong">
+      <li>Не берём стоковые фото с чужими людьми</li>
+      <li>Не ставим фильтры, которые меняют лицо до неузнаваемости</li>
+      <li>Не используем чужие кадры и чужие видео без разрешения</li>
+      <li>Не выкладываем ИИ-картинку там, где ждут тебя живую</li>
+    </ul>
+  </div>
+
+  <div class="accent rv">
+    <h3 class="serif grad-v">И про контент-план</h3>
+    <div class="pt"><span class="dot" style="background:var(--rose-d)"></span>
+      <div><b>Живое ≠ хаотичное</b><span>Мы ориентируемся на настоящую жизнь, но она всё равно должна складываться в целое. Иначе это не поле, а лента случайностей.</span></div></div>
+    <div class="pt"><span class="dot" style="background:var(--gold-d)"></span>
+      <div><b>Держись минимального плана</b><span>Тот, что мы даём в разделах про площадки и ритм. Даже приблизительное следование ему уже даёт нужный вид и нужную регулярность.</span></div></div>
+  </div>
+</section>
+
+<!-- 09 -->
+<section class="main" id="s8">
+  <div class="sec-head rv">
+    <span class="sec-num serif grad">Раздел 10 · Площадки</span>
+    <h2 class="serif grad">Пять площадок</h2>
+    <p class="lead">У каждой свой характер и своя глубина. Открывай — внутри готовый план.</p>
+  </div>
+
+  <div class="rv">
+
+    <div class="plat">
+      <button class="p-head" type="button" aria-expanded="false" aria-controls="f1">
+        <span class="pt2">TikTok</span><span class="depth">Уровень I</span><span class="plus"></span></button>
+      <div class="panel" id="f1"><div class="inner">
+        <p class="who">Самый быстрый способ, чтобы тебя нашли незнакомые люди. Здесь смотрят не на упаковку, а на живого человека, который говорит про их боль.</p>
+        <div class="row"><h4 class="mid">Сколько</h4>
+          <ul><li><b>4–7 видео в неделю.</b> Здесь количество реально решает</li></ul></div>
+        <div class="row"><h4 class="mid">Что снимать</h4>
+          <ul>
+            <li><b>Одна боль — одно видео.</b> 20–40 секунд, лицо в кадр, живая речь</li>
+            <li><b>«Я поняла».</b> Короткое откровение из своего пути</li>
+            <li><b>Три признака.</b> Простые списки: три признака зависимости, сепарации</li>
+            <li><b>Ответ на комментарий.</b> Видео-ответ на вопрос из-под прошлого ролика</li>
+            <li><b>Момент из жизни.</b> Сняла на кухне, в машине, утром — как есть</li>
+          </ul></div>
+        <div class="row"><h4 class="mid">Как</h4>
+          <ul><li>Первая фраза — сразу боль. Без «привет, друзья»</li><li>Крупный текст первой фразой на экране</li></ul></div>
+        <div class="row"><h4 class="mid">Визуал</h4>
+          <ul>
+            <li><b>Вертикаль 9:16, снято на телефон.</b> Никакой студии — здесь она наоборот мешает</li>
+            <li><b>Лицо в кадре</b> с первой секунды. Говорящая голова тут работает лучше любых перебивок</li>
+            <li><b>Свет от окна,</b> обычная обстановка: кухня, машина, комната</li>
+            <li><b>Крупный текст</b> первой фразой поверх кадра — многие смотрят без звука</li>
+            <li><b>ИИ здесь не нужен.</b> Сгенерированную картинку пролистывают мгновенно</li>
+          </ul></div>
+        <p class="warn"><b>Не надо:</b> длинных вступлений, музыки поверх голоса, слов «чакра», «поле», «энергии» — здесь они отсекают людей.</p>
+      </div></div>
+    </div>
+
+    <div class="plat">
+      <button class="p-head" type="button" aria-expanded="false" aria-controls="f2">
+        <span class="pt2">Instagram</span><span class="depth">Уровень I–II</span><span class="plus"></span></button>
+      <div class="panel" id="f2"><div class="inner">
+        <p class="who">Сюда человек приходит проверить, кто ты. Reels приводят новых, сторис делают своими, профиль объясняет, зачем ты нужна.</p>
+        <div class="row"><h4 class="mid">Сколько</h4>
+          <ul><li><b>3–5 Reels</b> в неделю · <b>сторис каждый день</b> · <b>2–3 поста</b> в неделю</li></ul></div>
+        <div class="row"><h4 class="mid">Что публиковать</h4>
+          <ul>
+            <li><b>Reels.</b> Те же, что в TikTok — просто перезалей</li>
+            <li><b>Сторис.</b> Живой день, мысли вслух. Обязательно вопросы и опросы — здесь рождается диалог</li>
+            <li><b>Посты.</b> История плюс разбор по формуле</li>
+            <li><b>Шапка профиля.</b> Одной строкой: кто ты и кому помогаешь</li>
+            <li><b>Закреп.</b> Три поста — твоя история, чем занимаешься, как к тебе попасть</li>
+          </ul></div>
+        <div class="row"><h4 class="mid">Визуал</h4>
+          <ul>
+            <li><b>Reels</b> — те же вертикальные живые видео, что в TikTok</li>
+            <li><b>Сторис</b> — самое живое: кадры дня как есть, без обработки. Селфи, дорога, чай, вид из окна</li>
+            <li><b>Посты</b> — твои фото или карточки с текстом. Здесь уместна студийная съёмка, если она есть</li>
+            <li><b>ИИ</b> — для фонов карточек и абстрактных иллюстраций к тексту. Не вместо себя</li>
+            <li><b>Лента</b> должна быть узнаваемой по цвету. Выбери два-три оттенка и держись их</li>
+          </ul></div>
+        <p class="warn"><b>Не надо:</b> идеальной ленты. В этой теме идеальное не вызывает доверия.</p>
+      </div></div>
+    </div>
+
+    <div class="plat">
+      <button class="p-head" type="button" aria-expanded="false" aria-controls="f3">
+        <span class="pt2">Threads</span><span class="depth">Уровень I–II</span><span class="plus"></span></button>
+      <div class="panel" id="f3"><div class="inner">
+        <p class="who">Площадка коротких честных мыслей. Здесь спорят, соглашаются, приносят своё. Растёт быстро и без единого видео.</p>
+        <div class="row"><h4 class="mid">Сколько</h4>
+          <ul><li><b>2–3 поста в день.</b> Это нормально и даже мало</li></ul></div>
+        <div class="row"><h4 class="mid">Что писать</h4>
+          <ul>
+            <li><b>Одна мысль в 2–3 строки.</b> Без объяснений и выводов</li>
+            <li><b>Вопрос полю.</b> «А ты сколько ждала, прежде чем поняла?»</li>
+            <li><b>Непопулярное мнение.</b> Честное, за которое могут поспорить</li>
+            <li><b>Микро-история.</b> Одна сцена в трёх предложениях</li>
+          </ul></div>
+        <div class="row"><h4 class="mid">Визуал</h4>
+          <ul>
+            <li><b>Здесь главное текст.</b> Картинка чаще мешает, чем помогает</li>
+            <li><b>Иногда одно живое фото</b> — то, что сняла прямо сейчас, без подготовки</li>
+            <li><b>Никаких оформленных карточек.</b> Площадка не про красоту, а про мысль</li>
+          </ul></div>
+        <p class="warn"><b>Не надо:</b> лонгридов и ссылок в каждом посте. Отвечай в комментариях — здесь это и есть весь рост.</p>
+      </div></div>
+    </div>
+
+    <div class="plat">
+      <button class="p-head" type="button" aria-expanded="false" aria-controls="f4">
+        <span class="pt2">YouTube</span><span class="depth">Уровень II–III</span><span class="plus"></span></button>
+      <div class="panel" id="f4"><div class="inner">
+        <p class="who">Сюда идут те, кому уже очень больно и кто ищет ответ надолго. Один хороший ролик работает годами.</p>
+        <div class="row"><h4 class="mid">Сколько</h4>
+          <ul><li><b>Один ролик в неделю.</b> До 20 минут. Регулярность важнее количества</li></ul></div>
+        <div class="row"><h4 class="mid">Что снимать</h4>
+          <ul>
+            <li><b>Разбор темы.</b> Сепарация, зависимость, возвращение к себе — одна тема на ролик</li>
+            <li><b>Твоя история по этапам.</b> Отдельным выпуском каждый этап</li>
+            <li><b>Разбор мифов.</b> Что искажают в сети про БП и чем это опасно</li>
+            <li><b>Глубокий выпуск раз в месяц.</b> Про пробуждение и смысл пути</li>
+          </ul></div>
+        <div class="row"><h4 class="mid">Как</h4>
+          <ul><li>Название — дословный вопрос человека</li><li>Первые 30 секунд: назови боль и скажи, что будет в ролике</li></ul></div>
+        <div class="row"><h4 class="mid">Визуал</h4>
+          <ul>
+            <li><b>Горизонт 16:9,</b> камера на подставке, ты сидишь и говоришь</li>
+            <li><b>Свет обязательно в лицо.</b> Здесь это заметнее всего — ролик длинный</li>
+            <li><b>Звук важнее картинки.</b> Петличка или телефон поближе</li>
+            <li><b>Обложка</b> — твоё лицо плюс крупная фраза. Собрать можно в Canva, фон допустимо сгенерировать</li>
+            <li><b>Студийная съёмка</b> уместнее всего именно тут, если хочется</li>
+          </ul></div>
+        <p class="warn"><b>Не надо:</b> гнаться за количеством. Один в неделю без надрыва лучше трёх на срыве.</p>
+      </div></div>
+    </div>
+
+    <div class="plat">
+      <button class="p-head" type="button" aria-expanded="false" aria-controls="f5">
+        <span class="pt2">Telegram</span><span class="depth">Уровень II–III</span><span class="plus"></span></button>
+      <div class="panel" id="f5"><div class="inner">
+        <p class="who">Дом. Сюда человек приходит уже своим, читает тебя каждый день и здесь принимает решения.</p>
+        <div class="row"><h4 class="mid">Сколько</h4>
+          <ul><li><b>4–6 постов в неделю.</b> Пиши регулярно, даже когда нечего продавать</li></ul></div>
+        <div class="row"><h4 class="mid">Что писать</h4>
+          <ul>
+            <li><b>Дневник.</b> Что проживаю сегодня — самое читаемое, что здесь бывает</li>
+            <li><b>Практика.</b> Короткая, на пять минут, которую можно сделать сразу</li>
+            <li><b>Разбор.</b> Одна тема глубоко, с примером</li>
+            <li><b>Голосовое или кружок.</b> Раз в неделю минимум — голос сильнее текста</li>
+            <li><b>Глубокий пост про пробуждение.</b> Раз в неделю</li>
+          </ul></div>
+        <div class="row"><h4 class="mid">Визуал</h4>
+          <ul>
+            <li><b>Кружочки</b> — самый сильный формат площадки. Минута живого лица бьёт любой текст</li>
+            <li><b>Голосовые</b> — когда нет сил показываться, но есть что сказать</li>
+            <li><b>Фото из жизни</b> прямо в пост, без обработки</li>
+            <li><b>ИИ-картинки</b> — для оформления глубоких постов и анонсов, здесь это уместно</li>
+          </ul></div>
+        <p class="warn"><b>Не надо:</b> постить только анонсы. <span class="hl-r">На один зовущий пост — пять живых.</span></p>
+      </div></div>
+    </div>
+
+  </div>
+</section>
+
+</div><!-- /z-content -->
+
+<!-- ЧАСТЬ II -->
+<div class="main part rv">
+  <span class="pn grad-c">Часть II</span>
+  <h2 class="serif grad-c">Как вести<br>человека в поле</h2>
+  <p>От первого сообщения в личку до курса. Спокойно, прозрачно, без давления.</p>
+  <span class="ln" style="background:linear-gradient(90deg,transparent,var(--violet-d),transparent)"></span>
+</div>
+
+<div class="z-mech">
+
+<!-- 10 -->
+<section class="main" id="s10">
+  <div class="sec-head rv">
+    <span class="sec-num serif">Раздел 11 · Маршрут</span>
+    <h2 class="serif">Путь человека<br>в Мета Алхимию</h2>
+    <p class="lead">Человек заходит через живой контакт — дальше поле работает само.</p>
+  </div>
+
+  <div class="card rv" style="margin-bottom:14px">
+    <h3 class="serif grad-c big">Через себя, не через курс</h3>
+    <p style="color:var(--ink-m);font-weight:300">Не «приходите на курс», а «мне это дало вот что». И скажи прямо: при оплате укажи моё имя — так мы понимаем, кто с кем познакомился.</p>
+  </div>
+
+  <div class="card rv" style="margin-bottom:14px">
+    <div class="mstep">
+      <span class="n serif">I</span>
+      <div><h3 class="serif">Канал your Meta Alchemy</h3>
+        <p>Первое и главное. Отправь человека читать материалы — там всё, чем живёт поле.</p></div>
+    </div>
+    <div class="mstep">
+      <span class="n serif">II</span>
+      <div><h3 class="serif">Группа your Meta Alchemy free</h3>
+        <p>Всё бесплатное в одном месте: сессии, эфиры, разборы, консультации.</p></div>
+    </div>
+    <div class="mstep">
+      <span class="n serif">III</span>
+      <div><h3 class="serif">Трансформационный чат</h3>
+        <p>Здесь происходит самое главное. Люди начинают общаться, видеть и чувствовать друг друга. Именно тут проскакивает искра — и человек становится частью поля, а не зрителем.</p></div>
+    </div>
+    <div class="mstep">
+      <span class="n serif">IV</span>
+      <div><h3 class="serif">Диагностика</h3>
+        <p>Если ты чувствуешь, что человек готов и что он в боли, — отправляй на диагностику по энергоцентрам. После неё ему становится понятен личный маршрут: где затык и на какой курс идти.</p></div>
+    </div>
+    <div class="mstep">
+      <span class="n serif">V</span>
+      <div><h3 class="serif">Курсы</h3>
+        <p>Расскажи, какие есть и почему они именно такие. Сомневаешься, куда отправить, — соедини с куратором: он увидит точнее.</p></div>
+    </div>
+  </div>
+
+  <div class="card rv" style="margin-bottom:14px">
+    <h3 class="serif grad-c big">После консультации</h3>
+    <p style="color:var(--ink-m);font-weight:300;margin-bottom:16px">Не заканчивай словами «спасибо, до свидания». Человек остаётся один на один со своими процессами — покажи следующий шаг.</p>
+    <ul class="plain strong">
+      <li>Спросила про инструменты в середине — <span style="font-weight:300;color:var(--ink-m)">не рассказывай сразу. Скажи: «в конце обязательно расскажу, какие инструменты рекомендую именно для твоей ситуации» — и возвращайся к этому в финале</span></li>
+      <li>Не спросила ничего — <span style="font-weight:300;color:var(--ink-m)">переходи сама: «судя по тому, о чём мы говорили, тебе важно не останавливаться на одной консультации, а начать глубже изучать сам путь»</span></li>
+      <li>Объясни, почему именно это пространство — <span style="font-weight:300;color:var(--ink-m)">привести женщину в соединение может только проводник, который сам в этом соединении. Основатель Meta Alchemy живёт в соединении со своим Пламенем уже несколько лет</span></li>
+      <li>Скажи, с чего начать — <span style="font-weight:300;color:var(--ink-m)">сначала бесплатные эфиры, их больше десяти и там ответы на большинство первых вопросов. Потом энергопрактики фоном. Квантовые сессии — лёжа, в наушниках, прочитав описание заранее</span></li>
+      <li>Обязательно дай чат — <span style="font-weight:300;color:var(--ink-m)">на этом пути важно не оставаться одной. Скажи, что там можно задать любой вопрос, а если хочет к тебе лично — пусть отметит тебя в сообщении</span></li>
+    </ul>
+  </div>
+
+  <div class="copybox rv" style="margin-bottom:14px">
+    <div class="cbhead">
+      <span class="cbt">Пример сообщения</span>
+      <button class="copybtn" type="button" id="cb1">Скопировать</button>
+    </div>
+    <div class="cbbody" id="cbtext1">
+      <p><span class="ic ic-r">▸</span> Группа с бесплатными материалами<br><a href="https://t.me/your_meta_alchemy_free" target="_blank" rel="noopener">https://t.me/your_meta_alchemy_free</a></p>
+      <p><span class="ic ic-g">◈</span> Сначала изучаем все бесплатные материалы, смотрим эфиры, слушаем энергопрактики, делаем квантовые сессии.</p>
+      <p>По отклику изучаем платные курсы.</p>
+      <p><span class="ic ic-v">✦</span> При покупке любого курса от меня — <span class="ph">[твой бонус]</span><br>
+      Чтобы получить подарок, при покупке пишешь кодовое слово: <span class="ph">[твой ник]</span><br>
+      Далее присылаешь мне скрин о покупке и я отправляю подарок <span class="ic ic-r">♡</span></p>
+      <p><span class="ic ic-r">▸</span> Чат общения<br><a href="https://t.me/chat_your_meta_alchemy" target="_blank" rel="noopener">https://t.me/chat_your_meta_alchemy</a></p>
+      <p><span class="ic ic-r">▸</span> Мой канал<br><span class="ph">[ссылка на твой канал]</span></p>
+    </div>
+    <p class="cbnote">Ссылки на ресурсы Меты общие для всех. В квадратных скобках подставляешь своё: ник, ссылку на свой канал и бонус, который даёшь за покупку — вебинар, разбор, практику.</p>
+  </div>
+
+  <div class="card rv" style="margin-bottom:14px">
+    <h3 class="serif grad-c big">Где обозначить, что ты из Мета Алхимии</h3>
+    <p style="color:var(--ink-m);font-weight:300;margin-bottom:16px">Это должно быть видно, а ссылки — под рукой.</p>
+    <ul class="plain strong">
+      <li>Шапка профиля в Instagram — «проводник поля your Meta Alchemy»</li>
+      <li>Описание канала и чата в Telegram</li>
+      <li>Описание профиля в TikTok и Threads</li>
+      <li>Шапка канала и описание под роликами на YouTube</li>
+      <li>Закреплённый пост — коротко о том, где ты и с кем</li>
+    </ul>
+  </div>
+
+  <div class="accent rv">
+    <h3 class="serif">Главное про темп</h3>
+    <div class="pt"><span class="dot" style="background:var(--violet-d)"></span>
+      <div><b>Ссылка без контакта не работает</b><span>Дверь открывается после того, как человек тебе поверил, а не вместо этого.</span></div></div>
+    <div class="pt"><span class="dot" style="background:var(--slate-d)"></span>
+      <div><b>Все в одной лодке</b><span>Растёт поле — растёте вы. У нас нет конкуренции, у нас есть общее движение.</span></div></div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="main" id="s11">
+  <div class="sec-head rv">
+    <span class="sec-num serif">Раздел 12 · Продажи</span>
+    <h2 class="serif">Посты,<br>которые продают</h2>
+    <p class="lead">Когда запускается новый курс, поле идёт одной волной. Мы сообщаем заранее, что происходит и когда начинается волна.</p>
+  </div>
+
+  <div class="card rv" style="margin-bottom:14px">
+    <h3 class="serif grad-c big">Из чего состоит пост</h3>
+    <ul class="plain strong">
+      <li>Свой заход — через твою историю или боль, которую курс закрывает</li>
+      <li>Что за курс: коротко и по сути, кому и зачем</li>
+      <li>Ссылки на Мета Алхимию, на курс, на канал</li>
+      <li>В конце: «При оплате укажи моё имя — <i>[твой ник]</i>»</li>
+    </ul>
+  </div>
+
+  <div class="accent rv">
+    <h3 class="serif">Как работает закрепление</h3>
+    <div class="pt"><span class="dot" style="background:var(--violet-d)"></span>
+      <div><b>Человек указывает проводника</b><span>При оплате он называет того, через кого познакомился с проектом. Это фиксируется один раз.</span></div></div>
+    <div class="pt"><span class="dot" style="background:var(--sky-d)"></span>
+      <div><b>Ты остаёшься точкой контакта</b><span>Замечаешь его запросы в общем пространстве и откликаешься в пределах своей роли. Не опекаешь и не ведёшь за руку.</span></div></div>
+    <div class="pt"><span class="dot" style="background:var(--slate-d)"></span>
+      <div><b>Учёт ведёт поддержка</b><span>Тебе не нужно ничего доказывать и пересчитывать. Технические детали мы дорабатываем вместе с вами.</span></div></div>
+  </div>
+</section>
+
+</div><!-- /z-mech -->
+
+<!-- ПЕРЕДЫШКА -->
+<section class="main breath">
+  <p class="q serif grad-k rv">Мы должны видеть и чувствовать,<br>кто к нам приходит</p>
+  <span class="u rv">Meta Alchemy</span>
+</section>
+
+<div class="z-ethics">
+
+<!-- 12 -->
+<section class="main" id="s12">
+  <div class="sec-head rv">
+    <span class="sec-num serif">Раздел 13 · Ответственность</span>
+    <h2 class="serif">Границы<br>и о чём молчим</h2>
+    <p class="lead">Знания, которыми мы живём каждый день, для нового человека — непонятный набор слов, от которого он уйдёт.</p>
+  </div>
+
+  <h3 class="serif big rv" style="margin-bottom:14px">Не говорим сразу</h3>
+
+  <div class="grid rv" style="margin-bottom:22px">
+
+    <div class="stop">
+      <span class="no serif">«Близнецового пламени не существует»</span>
+      <p class="yes">Человек живёт этим годами. Это его опора и его язык. Забрать её с ноги — значит обесценить всё, что он прошёл. Говори на его языке.</p>
+    </div>
+
+    <div class="stop">
+      <span class="no serif">«Мы все искры Абсолюта, никого нет, всё проекция»</span>
+      <p class="yes">Для человека в боли это звучит как «твоя боль не настоящая». Он закроется. Эти смыслы раскрываются на курсах, когда есть опора.</p>
+    </div>
+
+    <div class="stop">
+      <span class="no serif">«Нужно отказаться от детей, животных, привязанностей»</span>
+      <p class="yes">Никогда и ни в какой форме. Это ломает доверие мгновенно. Тема привязанностей тонкая, и она вообще не для соцсетей.</p>
+    </div>
+
+    <div class="stop">
+      <span class="no serif">«Тебе нужно разбить своё эго в пух и прах»</span>
+      <p class="yes">Радикальные заявления не пробуждают — они пугают. Тему растворения эго мы обсуждаем экологично и уже внутри комьюнити, там, где есть поддержка. Мы ведём людей мягко.</p>
+    </div>
+
+  </div>
+
+  <h3 class="serif big rv" style="margin-bottom:14px">И не делаем никогда</h3>
+
+  <div class="yn no bold rv" style="margin-bottom:16px">
+    <ul>
+      <li>Не обещаем соединение и не называем сроков</li>
+      <li>Не пугаем и не давим на боль ради охватов</li>
+      <li>Не ставим диагнозов и не заменяем врача</li>
+      <li>Не говорим «ты сама виновата»</li>
+      <li>Не обесцениваем другие пути и других проводников</li>
+      <li>Не выносим чужие личные истории без разрешения</li>
+    </ul>
+  </div>
+
+  <div class="accent rv">
+    <h3 class="serif">Почему это важно</h3>
+    <div class="pt"><span class="dot" style="background:var(--mint-d)"></span>
+      <div><b>Расширение нельзя выдать</b><span>Оно приходит к человеку само, по мере пути. Мы можем только создать условия — поле, курсы, контакт.</span></div></div>
+    <div class="pt"><span class="dot" style="background:var(--sky-d)"></span>
+      <div><b>Мы уважаем его точку</b><span>Не пытаемся насильно ускорить путь и не оцениваем, где человек сейчас. Задача — помогать, а не исправлять.</span></div></div>
+  </div>
+</section>
+
+<!-- 14 · КОНСУЛЬТАЦИИ -->
+<section class="main" id="s14c">
+  <div class="sec-head rv">
+    <span class="sec-num serif">Раздел 14 · Практика</span>
+    <h2 class="serif">Консультации<br>и разборы</h2>
+    <p class="lead">Почти у каждой перед первыми консультациями поднимается страх: <b>«а вдруг я не смогу помочь».</b> Это нормально и это проходит. Вот что важно помнить.</p>
+  </div>
+
+  <div class="accent rv" style="margin-bottom:16px">
+    <h3 class="serif">Про страх</h3>
+    <div class="pt"><span class="dot" style="background:var(--mint-d)"></span>
+      <div><b>Если человек пришёл к тебе — значит, ему нужно именно к тебе</b><span>Не к более опытной, не к другой. Ему нужен твой опыт и твоя интонация, иначе он бы к тебе не попал.</span></div></div>
+    <div class="pt"><span class="dot" style="background:var(--sky-d)"></span>
+      <div><b>Через тебя идёт поток</b><span>Ты скажешь ровно то, что должна сказать. Тебе не нужно ничего придумывать и вытаскивать из головы.</span></div></div>
+    <div class="pt"><span class="dot" style="background:var(--slate-d)"></span>
+      <div><b>Страх глушит канал</b><span>Если включить ум и сидеть в напряжении, не скажешь вообще ничего. Расслабление — не роскошь, а рабочее условие.</span></div></div>
+  </div>
+
+  <div class="card rv" style="margin-bottom:16px">
+    <h3 class="serif big">Настройка перед встречей</h3>
+    <p style="color:var(--ink-m);font-weight:300;margin-bottom:16px">Если страх поднимается сильный — не иди в него с головой. Дай себе пять-десять минут.</p>
+    <ul class="plain strong">
+      <li>Сядь в тишине, без телефона и без подготовки</li>
+      <li>Опусти внимание в сердце и просто побудь там</li>
+      <li>Не проговаривай заранее, что скажешь — это работа ума</li>
+      <li>Заходи в разговор из состояния, а не из плана</li>
+    </ul>
+  </div>
+
+  <div class="card rv" style="margin-bottom:16px">
+    <h3 class="serif big">Что важно знать</h3>
+    <ul class="plain strong">
+      <li>Ты не обязана знать всё<span style="font-weight:300;color:var(--ink-m)"> — «у меня такого не было, но я могу спросить» звучит честнее уверенного ответа на любой вопрос</span></li>
+      <li>Не давай прогнозов и сроков<span style="font-weight:300;color:var(--ink-m)"> — ни когда он вернётся, ни сколько продлится этап</span></li>
+      <li>Держи время<span style="font-weight:300;color:var(--ink-m)"> — обозначь начало и конец заранее, иначе разговор растечётся и заберёт втрое больше сил</span></li>
+      <li>Говори из своего опыта<span style="font-weight:300;color:var(--ink-m)"> — не из теории и не из чужих слов</span></li>
+      <li>Заверши переходом<span style="font-weight:300;color:var(--ink-m)"> — покажи следующий шаг, как в разделе 11. Человек не должен остаться один на один со своими процессами</span></li>
+      <li>Вернись к себе после<span style="font-weight:300;color:var(--ink-m)"> — душ, прогулка, тишина. Не переходи сразу к делам и не тащи чужое состояние дальше в свой день</span></li>
+      <li>Не становись круглосуточной поддержкой<span style="font-weight:300;color:var(--ink-m)"> — отвечать в личке в любое время суток кажется заботой, а заканчивается выгоранием</span></li>
+    </ul>
+  </div>
+
+  <div class="card rv" style="text-align:center">
+    <p style="color:var(--ink-m);font-weight:300">Не бойся тишины и пауз в разговоре. <span class="hl">Часто самое важное человек говорит именно в паузе,</span> когда ты не спешишь её заполнить.</p>
+  </div>
+</section>
+
+<!-- 15 · ОТДЫХ -->
+<section class="main" id="s14r">
+  <div class="sec-head rv">
+    <span class="sec-num serif">Раздел 15 · Ресурс</span>
+    <h2 class="serif">Отдых —<br>часть работы</h2>
+    <p class="lead">Многие из вас пока не до конца чувствуют себя и могут не заметить вовремя, что устали. А заметить надо. <b>Мы отдаём из любви и наполненности, а не из «надо».</b></p>
+  </div>
+
+  <div class="grid grid-2 rv" style="margin-bottom:16px">
+    <div class="card">
+      <h3 class="serif big" style="font-size:32px">1–2 дня</h3>
+      <h4 class="mid">Выходных от контента</h4>
+      <p style="color:var(--ink-m);font-weight:300">В неделю. Ничего не снимаешь, не пишешь, не выкладываешь. Поле от этого не рассыплется, а ты восстановишься.</p>
+    </div>
+    <div class="card">
+      <h3 class="serif big" style="font-size:32px">1–3 дня</h3>
+      <h4 class="mid">Выходных от консультаций</h4>
+      <p style="color:var(--ink-m);font-weight:300">В неделю. Полностью без приёмов, чтобы ресурс успевал восполняться.</p>
+    </div>
+  </div>
+
+  <div class="card rv" style="margin-bottom:16px">
+    <h3 class="serif big">Если только начинаешь консультировать</h3>
+    <ul class="plain strong">
+      <li>Не больше одной-двух консультаций в день</li>
+      <li>Обязательно делай перерыв между ними</li>
+      <li>Дальше смотри по состоянию — можно ли добавлять людей</li>
+    </ul>
+  </div>
+
+  <div class="accent rv">
+    <h3 class="serif">Почему это важно</h3>
+    <div class="pt"><span class="dot" style="background:var(--rose-d)"></span>
+      <div><b>Ты работаешь с полем человека</b><span>Во время и после консультации может подколбашивать — это нормально и это требует времени на возвращение к себе.</span></div></div>
+    <div class="pt"><span class="dot" style="background:var(--gold-d)"></span>
+      <div><b>Из «надо» ничего не передаётся</b><span>Человек считывает состояние раньше слов. Уставший проводник отдаёт усталость, как бы правильно он ни говорил.</span></div></div>
+    <div class="pt"><span class="dot" style="background:var(--violet-d)"></span>
+      <div><b>Наблюдай за собой</b><span>Усталость на этом пути приходит незаметно. Отслеживай своё состояние так же внимательно, как состояние тех, кто к тебе приходит.</span></div></div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="main" id="s13">
+  <div class="sec-head rv">
+    <span class="sec-num serif">Раздел 16 · Поддержка</span>
+    <h2 class="serif">Когда трудно</h2>
+    <p class="lead">Это будет у всех — не потому что вы делаете что-то не так, а потому что говорите публично о живом.</p>
+  </div>
+
+  <div class="grid rv">
+
+    <div class="acc"><button class="open-card" type="button" aria-expanded="false" aria-controls="t1"><span class="plus"></span>
+      <span class="oc-t serif">Написали гадость</span><span class="oc-s">Комментарий, от которого сжимается</span></button>
+      <div class="panel" id="t1"><div class="inner-p"><p>Не отвечай в тот же час. Перечитай на следующий день. Если это боль человека — ответь коротко и тепло, такие часто становятся самыми преданными. Если агрессия ради агрессии — удали и заблокируй без объяснений.</p><p style="margin-top:10px">Никогда не оправдывайся публично и не спорь в комментариях. Это забирает силы и не убеждает никого.</p></div></div>
+    </div>
+
+    <div class="acc"><button class="open-card" type="button" aria-expanded="false" aria-controls="t2"><span class="plus"></span>
+      <span class="oc-t serif">Нечего сказать</span><span class="oc-s">Сажусь писать и пусто</span></button>
+      <div class="panel" id="t2"><div class="inner-p"><p>Пустота обычно означает не отсутствие тем, а попытку сказать красиво.</p><p style="margin-top:10px">Возьми любой вопрос из раздела 08 и ответь на него как подруге, голосом. Или расскажи, что у тебя сегодня было. Или признайся честно: «сегодня нет сил ничего говорить» — такие посты собирают больше всего откликов.</p></div></div>
+    </div>
+
+    <div class="acc"><button class="open-card" type="button" aria-expanded="false" aria-controls="t3"><span class="plus"></span>
+      <span class="oc-t serif">Сравнение с другими</span><span class="oc-s">У неё уже тысячи, а у меня сто</span></button>
+      <div class="panel" id="t3"><div class="inner-p"><p>Самое частое и самое разрушительное, особенно внутри одной команды.</p><p style="margin-top:10px">У каждой свой голос и свой человек. Тот, кто придёт к тебе, услышит именно твою интонацию. Цифры растут неравномерно и почти всегда рывками после долгого плато.</p></div></div>
+    </div>
+
+    <div class="acc"><button class="open-card" type="button" aria-expanded="false" aria-controls="t4"><span class="plus"></span>
+      <span class="oc-t serif">Выгорание</span><span class="oc-s">Больше не могу ничего постить</span></button>
+      <div class="panel" id="t4"><div class="inner-p"><p>Приходит, когда долго отдаёшь и мало наполняешься. Остановись, а не тяни на силе воли.</p><p style="margin-top:10px">Скажи об этом в канале честно: «беру паузу на неделю». Аудитория принимает это гораздо лучше, чем медленное исчезновение. И скажи команде — мы для этого и собрались.</p></div></div>
+    </div>
+
+    <div class="acc"><button class="open-card" type="button" aria-expanded="false" aria-controls="t5"><span class="plus"></span>
+      <span class="oc-t serif">Страшно говорить</span><span class="oc-s">А вдруг я недостаточно знаю</span></button>
+      <div class="panel" id="t5"><div class="inner-p"><p>Ты не обязана знать всё. Ты говоришь только о том, что прошла сама.</p><p style="margin-top:10px">Не знаешь — так и скажи: «у меня такого не было, но я могу спросить». Это вызывает больше доверия, чем уверенный ответ на всё. А где не хватает компетенции — есть поле, кураторы и диагностика.</p></div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="main" id="s14">
+  <div class="sec-head rv">
+    <span class="sec-num serif">Раздел 17 · Ритм</span>
+    <h2 class="serif">Неделя проводника</h2>
+    <p class="lead">Просто пример — держать такой ритм необязательно. Но если получится, будет здорово: поле любит регулярность.</p>
+  </div>
+  <div class="week rv">
+    <div class="day"><span class="d">Понедельник</span><p>Большая тема недели. Ролик или глубокий пост</p></div>
+    <div class="day"><span class="d">Вторник</span><p>Нарезки из неё в TikTok и Reels</p></div>
+    <div class="day"><span class="d">Среда</span><p>Живой день в сторис. Просто жизнь</p></div>
+    <div class="day"><span class="d">Четверг</span><p>Ответ на вопрос подписчика</p></div>
+    <div class="day"><span class="d">Пятница</span><p>Голосовое или кружок в Telegram</p></div>
+    <div class="day"><span class="d">Выходные</span><p>Отдых и одна честная мысль в Threads</p></div>
+  </div>
+</section>
+
+</div><!-- /z-ethics -->
+
+<!-- ФИНАЛ -->
+<footer class="main end">
+  <div class="hwrap"><div class="aura"></div>
+    <svg class="heart heart--big" viewBox="0 0 32 30" aria-hidden="true"><path d="M16 28C16 28 2 19.5 2 10.5C2 5.8 5.6 2 10 2C12.8 2 15 3.6 16 5.8C17 3.6 19.2 2 22 2C26.4 2 30 5.8 30 10.5C30 19.5 16 28 16 28Z"/></svg>
+  </div>
+  <p class="line serif grad">Говори то, что говорила бы сама себе, когда только начинала этот путь</p>
+  <p class="t">Не идеально. Не красиво. Живо. <span class="hl-r">Именно это и собирает поле.</span></p>
+  <div class="lockup" style="margin-top:44px">
+    <div class="r"><i></i><i></i></div>
+    <span class="w">Meta Alchemy</span>
+    <span class="sub2">Живое поле любви</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')})}
+  else{
+    var io=new IntersectionObserver(function(en){
+      en.forEach(function(v){if(v.isIntersecting){v.target.classList.add('in');io.unobserve(v.target)}})
+    },{threshold:.05,rootMargin:'0px 0px -30px 0px'});
+    els.forEach(function(e){io.observe(e)});
+  }
+
+  var bar=document.getElementById('bar'), tomap=document.getElementById('tomap');
+  function sc(){
+    var h=document.documentElement.scrollHeight-innerHeight;
+    bar.style.width=(h>0?(scrollY/h)*100:0)+'%';
+    tomap.classList.toggle('show', scrollY>innerHeight*1.4);
+  }
+  addEventListener('scroll',sc,{passive:true});sc();
+
+  function toggle(btn){
+    var open=btn.getAttribute('aria-expanded')==='true';
+    var panel=document.getElementById(btn.getAttribute('aria-controls'));
+    btn.setAttribute('aria-expanded', open?'false':'true');
+    if(panel) panel.classList.toggle('open', !open);
+  }
+  document.querySelectorAll('.open-card, .p-head').forEach(function(b){
+    b.addEventListener('click',function(){toggle(b)});
+  });
+
+  var cb=document.getElementById('cb1');
+  if(cb){
+    cb.addEventListener('click',function(){
+      var el=document.getElementById('cbtext1');
+      var txt=[].map.call(el.querySelectorAll('p'),function(pp){
+        return pp.innerText.replace(/\n{2,}/g,'\n').trim();
+      }).join('\n\n');
+      navigator.clipboard.writeText(txt).then(function(){
+        cb.textContent='Скопировано';cb.classList.add('done');
+        setTimeout(function(){cb.textContent='Скопировать';cb.classList.remove('done')},1800);
+      }).catch(function(){
+        cb.textContent='Выдели вручную';
+        setTimeout(function(){cb.textContent='Скопировать'},2200);
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
